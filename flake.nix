@@ -103,7 +103,6 @@
               cargo-edit
               cargo-hack
               cargo-workspaces
-              claude-code
               cocogitto
               dprint
               just
@@ -113,7 +112,6 @@
               ni
               nix-ld
               nodejs_24
-              opencode
               pnpm
               rust
               watchexec
