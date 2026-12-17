@@ -241,6 +241,6 @@ GitHub Actions workflow (`.github/workflows/rust.yml`):
 
 ## Common Pitfalls
 
-- **Nightly toolchain everywhere**: The dev shell (`flake.nix`, fenix `complete`) and CI (`dtolnay/rust-toolchain@nightly`) both use nightly Rust. Do not switch either one to stable. Clippy lint behaviour differs between versions, so a mismatch makes `just lint` pass locally and fail in CI. `just lint` refuses to run on a non-nightly `rustc`.
+- **Rust toolchain**: The x86_64-linux Fenix shell, Nix package and CI use `rust-toolchain.toml`. Update the manifest hash in `flake.nix` when changing the pin. `just lint` checks the compiler version.
 - **`unwrap` in test helpers**: `clippy.toml` allows `unwrap`/`expect`/`panic` only in test contexts, and some clippy versions do not count plain helper functions in `tests/*.rs` (no `#[test]`) as test code. Make helpers return `Result<(), Box<dyn Error>>`, use `?` inside them, and `.unwrap()` at the `#[test]` call site.
 - **Toolchain drift**: CI installs the latest nightly, while the dev shell is pinned by `flake.lock`. If CI reports lints you can't reproduce, run `nix flake update` (or `just update`) to bring the local nightly up to date.

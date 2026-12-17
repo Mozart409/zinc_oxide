@@ -13,7 +13,7 @@ test: clear
     cargo test
 
 lint:
-    @if ! rustc -V | grep -q nightly; then echo "error: just lint must run on the nightly toolchain (matches CI); enter the dev shell with 'nix develop'" >&2; exit 1; fi
+    @test "$(rustc -V | cut -d ' ' -f 2)" = "$(sed -n 's/^channel = "\([^"]*\)".*/\1/p' rust-toolchain.toml)" || { echo "error: use the pinned toolchain with 'nix develop'" >&2; exit 1; }
     cargo hack --feature-powerset clippy --all-targets -- -D warnings
     dprint check
 
