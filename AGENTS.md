@@ -229,7 +229,7 @@ GitHub Actions workflow (`.github/workflows/rust.yml`):
 
 ## Important Notes
 
-- **Git2 vendored**: The project uses vendored libgit2 to avoid system dependency issues. The Nix package is the exception: nixpkgs' cargo setup hook sets `LIBGIT2_NO_VENDOR=1`, so `flake.nix` links the system libgit2 (via `pkg-config`) instead
+- **Git2 vendored**: The project uses vendored libgit2 to avoid system dependency issues. The flake package keeps that: nixpkgs' cargo setup hook would set `LIBGIT2_NO_VENDOR=1` and link the system libgit2, but nixpkgs' libgit2 (1.9.x) is too old for libgit2-sys 0.19 (needs 2.0), so `flake.nix` sets `dontCargoUseSystemLibs = true`
 - **Hidden directories**: The code intentionally skips hidden directories (starting with `.`) during recursion
 - **Graceful errors**: Permission denied and other IO errors are handled gracefully - directories are skipped rather than causing panics
 - **Bare and invalid repositories**: Repos that libgit2 cannot open or cannot compute a status for (including bare repos, whose status call errors) are skipped and not counted in "Found N git repositories"
