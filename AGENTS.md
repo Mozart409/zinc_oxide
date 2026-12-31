@@ -10,6 +10,13 @@ This document provides essential information for AI coding agents working on the
 - **Repository**: https://github.com/Mozart409/zinc_oxide
 - **License**: MIT
 
+## Monorepo
+
+- Canonical source is `rust/zinc-oxide` in the yggdrasil monorepo on Forgejo.
+- The GitHub repo is a one-way export (`git subtree split`): never push or open PRs there directly.
+- `rust-toolchain.toml` is a byte-identical copy of the yggdrasil root's: bump with `just toolchain-bump` at the root, never hand-edit.
+- Commits follow the root's single-line conventional-commit rules, scope `zinc-oxide`.
+
 ## Cargo Features
 
 - `nix` (off by default): Enables flake discovery and lock-update checking via the `-F` / `--flakes` flag. Requires the `nix` CLI to be available on `PATH` at runtime. When this feature is disabled, passing `--flakes` returns an error explaining that the feature must be enabled at build time.
