@@ -21,3 +21,5 @@ confidence-threshold = 0.8
 
 [bans]
 multiple-versions = "warn"
+# Older side of a split forced by transitive dependencies; a new duplicate still warns.
+skip = ["windows-link@0.2.1"]
